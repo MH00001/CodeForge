@@ -39,10 +39,11 @@ vi.mock("openai", () => {
 	return { default: FakeOpenAI };
 });
 
+// Match the immutable catalog revision pinned in nix/model-catalog.json.
 const TEXT_MODELS = [
 	"MiniMax-M2.5",
-	"deepseek-v3.2",
-	"deepseek-v4-flash",
+	"deepseek-v4.1-flash",
+	"deepseek-v4-flash-0731",
 	"deepseek-v4-pro",
 	"glm-5",
 	"glm-5.1",
@@ -62,7 +63,10 @@ const INDIVIDUAL_TEXT_MODELS = [
 	"deepseek-v4-flash-0731",
 	"deepseek-v4-pro",
 	"deepseek-v4-pro-0813",
+	"deepseek-v4.1-flash",
+	"deepseek-v4.1-flash-1017",
 	"glm-5.2",
+	"glm-5.3",
 	"qwen3.6-flash",
 	"qwen3.7-max",
 	"qwen3.7-plus",
@@ -73,8 +77,8 @@ const INDIVIDUAL_TEXT_MODELS = [
 const IMAGE_MODELS = ["qwen-image-2.0", "qwen-image-2.0-pro", "wan2.7-image", "wan2.7-image-pro"];
 
 const QWEN_THINKING_MODELS = [
-	"deepseek-v3.2",
-	"deepseek-v4-flash",
+	"deepseek-v4.1-flash",
+	"deepseek-v4-flash-0731",
 	"deepseek-v4-pro",
 	"glm-5",
 	"glm-5.1",
@@ -100,7 +104,13 @@ const QWEN_THINKING_MODEL_CASES: QwenTokenPlanModelCase[] = [
 	...INDIVIDUAL_TEXT_MODELS.map((modelId) => ({ provider: "qwen-token-plan-individual" as const, modelId })),
 ];
 
-const QWEN_REASONING_EFFORT_MODELS = ["deepseek-v4-flash", "deepseek-v4-pro", "glm-5", "glm-5.1", "glm-5.2"] as const;
+const QWEN_REASONING_EFFORT_MODELS = [
+	"deepseek-v4-flash-0731",
+	"deepseek-v4-pro",
+	"glm-5",
+	"glm-5.1",
+	"glm-5.2",
+] as const;
 const QWEN38_MODELS = ["qwen3.8-flash", "qwen3.8-max"] as const;
 
 const QWEN_REASONING_EFFORT_MODEL_CASES: QwenTokenPlanModelCase[] = [
@@ -119,7 +129,7 @@ const QWEN38_MODEL_CASES: QwenTokenPlanModelCase[] = (
 
 describe("Qwen Token Plan models", () => {
 	// #9021
-	it("exposes exactly the documented Individual text models", () => {
+	it("exposes exactly the pinned Individual text models", () => {
 		const modelIds = getModels("qwen-token-plan-individual")
 			.map((model) => model.id)
 			.sort();
